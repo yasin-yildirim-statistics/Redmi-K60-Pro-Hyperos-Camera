@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3
+- **Quality & Color (`system.prop`):** Enabled Display P3 wide color gamut (`persist.vendor.camera.p3enable=1`) and EIS (`persist.vendor.camera.eis.enable=1`).
+- **CamX ISP Tuning (`/odm/etc/camera/camxoverridesettings.txt` via OverlayFS):**
+  - Enabled Multi-Frame Noise Reduction on secondary lens in Portrait/Bokeh mode (`BokehSlaveMfnrEnable=TRUE`).
+  - Disabled heavy CamX debug log spam (`enableTxtLogging=0`, `overrideLogLevels=0x01`) for lower CPU/heat and snappier capture.
+- **Device Features (`socrates.xml`):** Enabled `support_camera_aohdr`, `support_video_hfr_mode`, `support_hfr_video_pause`, and `support_camera_audio_focus`.
+
 ## v1.2
 - Removed the Chinese Leica/permissions startup toast from `socrates` `MiuiCamera.apk` (`smali/com/android/camera/ActivityBase$c.smali`, documented in `patches/0001-remove-startup-toast.patch`).
 

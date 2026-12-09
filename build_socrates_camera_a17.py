@@ -14,7 +14,7 @@ import sys
 import zipfile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUT_ZIP = os.path.join(SCRIPT_DIR, "Socrates_HyperOS_Camera_A17_v1.2.zip")
+OUT_ZIP = os.path.join(SCRIPT_DIR, "Socrates_HyperOS_Camera_A17_v1.3.zip")
 
 REQUIRED_LIBS = [
     "libcamera_algoup_jni.xiaomi.so",
@@ -25,10 +25,10 @@ REQUIRED_LIBS = [
 
 MODULE_PROP = """id=socrates_hyperos_camera_a17
 name=HyperOS 3 Camera for Redmi K60 Pro (socrates) [A17]
-version=v1.2-OS3.0.304
-versionCode=120
+version=v1.3-OS3.0.304
+versionCode=130
 author=socrates OS3.0.304.0 / A17 port
-description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0 APK + libs + odm deflicker/supermoon + LineageOS 518743 blobs + socrates.xml, startup toast removed) ported to Android 17 AOSP.
+description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0) with Display P3, 4K60 Video HDR, Bokeh slave MFNR, AOHDR/HFR/AudioFocus, reduced CamX log overhead, LineageOS 518743 blobs, and startup toast removed.
 """
 
 SYSTEM_PROP = """# Google Lens
@@ -43,6 +43,10 @@ ro.miui.build.region=global
 ro.product.mod_device=socrates_global
 ro.miui.ui.version.name=V816
 ro.miui.ui.version.code=816
+
+# Quality & Color
+persist.vendor.camera.p3enable=1
+persist.vendor.camera.eis.enable=1
 
 # Vendor camera identifier
 ro.hardware.camera=xiaomi
@@ -459,6 +463,15 @@ def main():
                 fp = os.path.join(odm_plug_dir, fn)
                 if os.path.isfile(fp):
                     arc = f"odm_overlay/lib64/camera/plugins/{fn}"
+                    out.write(fp, arc)
+                    added_arcnames.add(arc)
+
+        odm_etc_cam_dir = os.path.join(SCRIPT_DIR, "prebuilt", "odm_etc_camera")
+        if os.path.isdir(odm_etc_cam_dir):
+            for fn in sorted(os.listdir(odm_etc_cam_dir)):
+                fp = os.path.join(odm_etc_cam_dir, fn)
+                if os.path.isfile(fp):
+                    arc = f"odm_overlay/etc/camera/{fn}"
                     out.write(fp, arc)
                     added_arcnames.add(arc)
 

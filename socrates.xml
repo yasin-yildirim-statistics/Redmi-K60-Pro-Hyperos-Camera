@@ -195,7 +195,7 @@
     <!-- whether support qcom_sound-->
     <bool name="support_qcom_sound">true</bool>
     <!--whether support pause in hfr recording-->
-    <bool name="support_hfr_video_pause">false</bool>
+    <bool name="support_hfr_video_pause">true</bool>
     <!--whether the device supports screenrecorder inner-sound recorder mode-->
     <integer name="support_inner_record">1</integer>
     <!--whether the device supports 24bit record -->
@@ -413,7 +413,7 @@
     <!--whether camera support 3D face beauty-->
     <bool name="support_3d_face_beauty">true</bool>
     <!--whether camera support HFR video mode-->
-    <bool name="support_video_hfr_mode">false</bool>
+    <bool name="support_video_hfr_mode">true</bool>
     <!--whether camera support superresolution mode-->
     <bool name="support_super_resolution">true</bool>
     <!--whether camera support front flash-->
@@ -499,7 +499,7 @@
     <!--whether support 4k recording in camera-->
     <bool name="support_camera_4k_quality">true</bool>
     <!--whether support audio focus recording in camera-->
-    <bool name="support_camera_audio_focus">false</bool>
+    <bool name="support_camera_audio_focus">true</bool>
     <!--whether use morpho lib in camera-->
     <bool name="is_camera_use_morpho_lib">true</bool>
     <!--whether replace a lower cost effect to avoid preview lag-->
@@ -537,7 +537,7 @@
     <!-- whether support dynamic light spot in portrait module  -->
     <bool name="support_camera_dynamic_light_spot">true</bool>
     <!--whether support aohdr in camera-->
-    <bool name="support_camera_aohdr">false</bool>
+    <bool name="support_camera_aohdr">true</bool>
     <!--whether support high frame recording in camera-->
     <bool name="support_camera_hfr">true</bool>
     <!--whether freeze preview after hdr capture in camera-->
