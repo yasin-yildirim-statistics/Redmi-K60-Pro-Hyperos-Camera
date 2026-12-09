@@ -1,0 +1,18 @@
+From: socrates A17 HyperOS Camera Port
+Subject: [PATCH] Remove Chinese Leica/permissions limited startup toast
+
+Removes the startup toast in ActivityBase$c.smali triggered when HyperOS
+Security Center / Leica permission checks are absent on AOSP.
+
+--- a/smali/com/android/camera/ActivityBase$c.smali
++++ b/smali/com/android/camera/ActivityBase$c.smali
+@@ -79,9 +79,6 @@
+     goto/16 :goto_1
+ 
+     :pswitch_1
+-    const p1, 0x7f140af4
+-
+-    invoke-static {p0, p1, v6}, LA/g4;->c(Landroid/content/Context;IZ)V
+ 
+     goto/16 :goto_1
+ 
