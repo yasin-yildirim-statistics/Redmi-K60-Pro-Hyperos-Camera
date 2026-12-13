@@ -25,10 +25,10 @@ REQUIRED_LIBS = [
 
 MODULE_PROP = """id=socrates_hyperos_camera_a17
 name=HyperOS 3 Camera for Redmi K60 Pro (socrates) [A17]
-version=v1.3-OS3.0.304
-versionCode=130
+version=v1.4-OS3.0.304
+versionCode=140
 author=socrates OS3.0.304.0 / A17 port
-description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0) with Display P3, 4K60 Video HDR, Bokeh slave MFNR, AOHDR/HFR/AudioFocus, reduced CamX log overhead, LineageOS 518743 blobs, and startup toast removed.
+description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0) with Display P3, Bokeh slave MFNR, AOHDR/HFR/AudioFocus, reduced CamX log overhead, LineageOS 518743 /vendor/etc/camera overlay fix, and startup toast removed.
 """
 
 SYSTEM_PROP = """# Google Lens
@@ -161,8 +161,18 @@ if [ -d "$MODDIR/odm_overlay" ]; then
 
   for sub in "etc/camera" "lib/rfsa/adsp" "lib64" "lib64/camera/components" "lib64/camera/plugins"; do
     if [ -d "$STAGE/$sub" ] && [ -d "/odm/$sub" ]; then
-      $MNT_CMD -t overlay overlay -o "lowerdir=$STAGE/$sub:/odm/$sub" "/odm/$sub" 2>/dev/null || \
-        mount -t overlay overlay -o "lowerdir=$STAGE/$sub:/odm/$sub" "/odm/$sub" 2>/dev/null || true
+      $MNT_CMD -t overlay overlay -o "ro,lowerdir=$STAGE/$sub:/odm/$sub" "/odm/$sub" 2>/dev/null || \
+        mount -t overlay overlay -o "ro,lowerdir=$STAGE/$sub:/odm/$sub" "/odm/$sub" 2>/dev/null || true
+    fi
+  done
+
+  # LineageOS init mounts /odm/etc/camera onto /vendor/etc/camera BEFORE post-fs-data runs,
+  # so /vendor/etc/camera would still see the un-overlaid /odm/etc/camera (missing model_back.dlc
+  # after LineageOS commit 518743) unless we also overlay /vendor/etc/camera and /vendor/lib/rfsa/adsp directly.
+  for vsub in "etc/camera" "lib/rfsa/adsp"; do
+    if [ -d "$STAGE/$vsub" ] && [ -d "/vendor/$vsub" ]; then
+      $MNT_CMD -t overlay overlay -o "ro,lowerdir=$STAGE/$vsub:/vendor/$vsub" "/vendor/$vsub" 2>/dev/null || \
+        mount -t overlay overlay -o "ro,lowerdir=$STAGE/$vsub:/vendor/$vsub" "/vendor/$vsub" 2>/dev/null || true
     fi
   done
 fi

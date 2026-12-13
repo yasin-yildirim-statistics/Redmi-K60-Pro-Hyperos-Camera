@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4
+- **LineageOS 20261212+ (Commit 518743) Fix (`post-fs-data.sh`):** Fixed `vendor.qti.camera.provider-service_64` `std::bad_alloc` crash in `libcamera_scene.so` (which caused HyperOS Camera to close after 3 seconds).
+  - LineageOS `init` mounts `/odm/etc/camera` onto `/vendor/etc/camera` before `post-fs-data.sh` runs, so `/vendor/etc/camera` did not see the `/odm/etc/camera` overlay (making `/vendor/etc/camera/model_back.dlc` missing once commit 518743 merged).
+  - Updated `post-fs-data.sh` to directly overlay `$STAGE/etc/camera` onto `/vendor/etc/camera` and `$STAGE/lib/rfsa/adsp` onto `/vendor/lib/rfsa/adsp`.
+
 ## v1.3
 - **Quality & Color (`system.prop`):** Enabled Display P3 wide color gamut (`persist.vendor.camera.p3enable=1`) and EIS (`persist.vendor.camera.eis.enable=1`).
 - **CamX ISP Tuning (`/odm/etc/camera/camxoverridesettings.txt` via OverlayFS):**
