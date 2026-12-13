@@ -28,4 +28,8 @@ A self-contained Magisk / KernelSU / KernelSU Next / APatch module that ports th
 - `patches/` — Smali patches applied to `socrates` `MiuiCamera.apk`
 - `log_topla_adb.bat` — Helper script to collect ADB debug logs if needed
 
+## Related Redmi K60 Pro (`socrates`) Projects
+- **HyperOS Gallery (De-Googled) + MiMediaEditor (A17 Fix) + Camera-Safe MiuiCore:** [Redmi-K60-Pro-HyperOS-Gallery](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-HyperOS-Gallery)
+- **Google Camera (BSG MGC 9.6) Max Quality Config:** [Redmi-K60-Pro-GCam-Config](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-GCam-Config)
+
 > **Note:** Proprietary Xiaomi/ArcSoft binaries (`MiuiCamera.apk`, `.so`, `.dlc`) are not committed to Git due to GitHub's 100 MB file limit and are distributed in **GitHub Releases**. All proprietary camera components belong to Xiaomi / ArcSoft.

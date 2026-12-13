@@ -25,10 +25,10 @@ REQUIRED_LIBS = [
 
 MODULE_PROP = """id=socrates_hyperos_camera_a17
 name=HyperOS 3 Camera for Redmi K60 Pro (socrates) [A17]
-version=v1.4-OS3.0.304
-versionCode=140
+version=v1.4.1-OS3.0.304
+versionCode=141
 author=socrates OS3.0.304.0 / A17 port
-description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0) with Display P3, Bokeh slave MFNR, AOHDR/HFR/AudioFocus, reduced CamX log overhead, LineageOS 518743 /vendor/etc/camera overlay fix, and startup toast removed.
+description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0) with Display P3, Bokeh slave MFNR, AOHDR/HFR/AudioFocus, reduced CamX log overhead, LineageOS 518743 /vendor/etc/camera overlay fix, OTA updateJson, Action button, and startup toast removed.
 updateJson=https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera/main/update.json
 """
 
@@ -134,6 +134,7 @@ if [ -d "$MODPATH/odm_overlay" ]; then
   set_perm_recursive "$MODPATH/odm_overlay" 0 0 0755 0644 u:object_r:vendor_file:s0
 fi
 set_perm "$MODPATH/post-fs-data.sh" 0 0 0755
+set_perm "$MODPATH/action.sh" 0 0 0755
 
 ui_print "- Clearing old MiuiCamera package cache if present..."
 rm -rf /data/system/package_cache/* 2>/dev/null || true
@@ -435,6 +436,10 @@ def main():
         out.writestr("sepolicy.rule", SEPOLICY_RULE)
         out.writestr("customize.sh", CUSTOMIZE_SH)
         out.writestr("post-fs-data.sh", POST_FS_DATA_SH)
+        out.writestr(
+            "action.sh",
+            '#!/system/bin/sh\necho "Opening Redmi K60 Pro HyperOS Camera GitHub repository..."\nam start -a android.intent.action.VIEW -d "https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera" >/dev/null 2>&1\n',
+        )
 
         # APK (store uncompressed or lightly compressed; ZIP_STORED is safest & fastest for priv-app APKs)
         apk_info = zipfile.ZipInfo("system/priv-app/MiuiCamera/MiuiCamera.apk")

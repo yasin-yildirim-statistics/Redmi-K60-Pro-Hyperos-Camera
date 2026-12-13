@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.1
+- **Root Manager Action Button (`action.sh`):** Tapping the **Action** button in Magisk / KernelSU Next / APatch now opens the GitHub repository directly in your browser.
+- **OTA Module Updates (`updateJson`):** Full in-app update & changelog support for Magisk / KernelSU Next / APatch.
+
 ## v1.4
 - **LineageOS 20261212+ (Commit 518743) Fix (`post-fs-data.sh`):** Fixed `vendor.qti.camera.provider-service_64` `std::bad_alloc` crash in `libcamera_scene.so` (which caused HyperOS Camera to close after 3 seconds).
   - LineageOS `init` mounts `/odm/etc/camera` onto `/vendor/etc/camera` before `post-fs-data.sh` runs, so `/vendor/etc/camera` did not see the `/odm/etc/camera` overlay (making `/vendor/etc/camera/model_back.dlc` missing once commit 518743 merged).
