@@ -29,6 +29,7 @@ version=v1.4-OS3.0.304
 versionCode=140
 author=socrates OS3.0.304.0 / A17 port
 description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0) with Display P3, Bokeh slave MFNR, AOHDR/HFR/AudioFocus, reduced CamX log overhead, LineageOS 518743 /vendor/etc/camera overlay fix, and startup toast removed.
+updateJson=https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera/main/update.json
 """
 
 SYSTEM_PROP = """# Google Lens
