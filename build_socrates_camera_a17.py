@@ -25,10 +25,10 @@ REQUIRED_LIBS = [
 
 MODULE_PROP = """id=socrates_hyperos_camera_a17
 name=HyperOS 3 Camera for Redmi K60 Pro (socrates) [A17]
-version=v1.4.1-OS3.0.304
-versionCode=141
+version=v1.4.2-OS3.0.304
+versionCode=142
 author=socrates OS3.0.304.0 / A17 port
-description=HyperOS 3 MiuiCamera (socrates OS3.0.304.0) with Display P3, Bokeh slave MFNR, AOHDR/HFR/AudioFocus, reduced CamX log overhead, LineageOS 518743 /vendor/etc/camera overlay fix, OTA updateJson, Action button, and startup toast removed.
+description=HyperOS 3 MiuiCamera for Redmi K60 Pro on Android 17 AOSP.
 updateJson=https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera/main/update.json
 """
 
@@ -136,6 +136,12 @@ fi
 set_perm "$MODPATH/post-fs-data.sh" 0 0 0755
 set_perm "$MODPATH/action.sh" 0 0 0755
 
+# Guard against Motion Tracking Focus crash loop when af_*.dlc models are absent
+CAM_PREFS="/data/data/com.android.camera/shared_prefs/camera_settings_global.xml"
+if [ ! -f "/vendor/etc/camera/af_classify.dlc" ] && [ -f "$CAM_PREFS" ]; then
+  sed -i '/pref_camera_track_focus_key_capture/s/true/false/g' "$CAM_PREFS" 2>/dev/null || true
+fi
+
 ui_print "- Clearing old MiuiCamera package cache if present..."
 rm -rf /data/system/package_cache/* 2>/dev/null || true
 
@@ -177,6 +183,12 @@ if [ -d "$MODDIR/odm_overlay" ]; then
         mount -t overlay overlay -o "ro,lowerdir=$STAGE/$vsub:/vendor/$vsub" "/vendor/$vsub" 2>/dev/null || true
     fi
   done
+fi
+
+# Guard against Motion Tracking Focus crash loop when af_*.dlc models are absent
+CAM_PREFS="/data/data/com.android.camera/shared_prefs/camera_settings_global.xml"
+if [ ! -f "/vendor/etc/camera/af_classify.dlc" ] && [ -f "$CAM_PREFS" ]; then
+  sed -i '/pref_camera_track_focus_key_capture/s/true/false/g' "$CAM_PREFS" 2>/dev/null || true
 fi
 
 # Ensure Xiaomi vendor/odm camera algorithm libraries have same_process_hal_file context

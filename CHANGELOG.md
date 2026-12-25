@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.2
+- Added a safety guard in `customize.sh` and `post-fs-data.sh` that resets Motion Tracking Focus (`pref_camera_track_focus_key_capture`) when `af_*.dlc` models are not present, preventing the `libAF.so` / `libSNPE.so` 3-second camera crash loop.
+
 ## v1.4.1
 - **Root Manager Action Button (`action.sh`):** Tapping the **Action** button in Magisk / KernelSU Next / APatch now opens the GitHub repository directly in your browser.
 - **OTA Module Updates (`updateJson`):** Full in-app update & changelog support for Magisk / KernelSU Next / APatch.
