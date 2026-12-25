@@ -25,10 +25,10 @@ REQUIRED_LIBS = [
 
 MODULE_PROP = """id=socrates_hyperos_camera_a17
 name=HyperOS 3 Camera for Redmi K60 Pro (socrates) [A17]
-version=v1.4.2-OS3.0.304
-versionCode=142
+version=v1.5-OS3.0.304
+versionCode=150
 author=socrates OS3.0.304.0 / A17 port
-description=HyperOS 3 MiuiCamera for Redmi K60 Pro on Android 17 AOSP.
+description=HyperOS 3 MiuiCamera for Redmi K60 Pro on Android 17 AOSP with full Motion Tracking Focus AI models.
 updateJson=https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera/main/update.json
 """
 

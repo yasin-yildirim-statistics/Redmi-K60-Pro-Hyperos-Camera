@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5
+- Bundled all 11 Motion Tracking Focus AI models (`af_classify.dlc`, `af_detect_1st..5th.dlc`, `af_class_all.dlc`, `af_class_human.dlc`, `af_saliency.dlc`, `af_track_backbone.dlc`, `af_track_head.dlc`) from HyperOS 3 `OS3.0.304.0.WMKCNXM` into `odm_overlay/etc/camera/`.
+- Motion Tracking Focus now works on LineageOS 24 without crashing `libAF.so` / `libSNPE.so`.
+
 ## v1.4.2
 - Added a safety guard in `customize.sh` and `post-fs-data.sh` that resets Motion Tracking Focus (`pref_camera_track_focus_key_capture`) when `af_*.dlc` models are not present, preventing the `libAF.so` / `libSNPE.so` 3-second camera crash loop.
 
