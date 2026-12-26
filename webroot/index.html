@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>HyperOS 3 Camera — Channel Switcher</title>
+<style>
+  :root {
+    --bg: #0e1014;
+    --card: #181c23;
+    --card-active: #1d2636;
+    --border: #28303d;
+    --accent: #4c8dff;
+    --accent-soft: rgba(76, 141, 255, 0.16);
+    --text: #eef2f8;
+    --muted: #98a4b8;
+    --ok: #34d399;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 20px 16px 32px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .header { margin-bottom: 18px; }
+  .title { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  .subtitle { font-size: 13px; color: var(--muted); margin: 0; }
+  .status-pill {
+    display: inline-block; margin-top: 10px; padding: 5px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .cards { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 20px; }
+  .card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .card.selected { border-color: var(--accent); background: var(--card-active); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .card-name { font-size: 15px; font-weight: 700; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: var(--muted);
+  }
+  .badge.rec { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+  .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0; }
+  .btn {
+    width: 100%; border: none; border-radius: 12px; padding: 14px 16px;
+    font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:active { opacity: 0.85; }
+  .btn-secondary {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+  }
+  .msg {
+    display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+    font-size: 13px; line-height: 1.45;
+    background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+    color: var(--ok);
+  }
+  .msg.err {
+    background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35);
+    color: var(--warn);
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="title">HyperOS 3 Camera</h1>
+    <p class="subtitle">Redmi K60 Pro &bull; Switch OTA update channel</p>
+    <div id="currentStatus" class="status-pill">Detecting current build...</div>
+  </div>
+
+  <div class="cards">
+    <div class="card" data-channel="minimal" onclick="selectChannel('minimal')">
+      <div class="card-top">
+        <span class="card-name">Minimal</span>
+        <span class="badge">~120 MB</span>
+      </div>
+      <p class="card-desc">Smallest build. No LineageOS Dec 2026+ dropped blobs and no Motion Tracking Focus models. Only for ROMs that still ship full stock camera blobs.</p>
+    </div>
+
+    <div class="card" data-channel="lite" onclick="selectChannel('lite')">
+      <div class="card-top">
+        <span class="card-name">Lite</span>
+        <span class="badge rec">Recommended &bull; ~317 MB</span>
+      </div>
+      <p class="card-desc">Includes all dropped LineageOS camera blobs for full photo and video support, plus Motion Tracking Focus crash guard.</p>
+    </div>
+
+    <div class="card" data-channel="full" onclick="selectChannel('full')">
+      <div class="card-top">
+        <span class="card-name">Full</span>
+        <span class="badge">~413 MB</span>
+      </div>
+      <p class="card-desc">Everything in Lite plus all 11 Motion Tracking Focus AI models (af_*.dlc).</p>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="applyChannel()">Switch Channel &amp; Trigger Update</button>
+  <button class="btn btn-secondary" onclick="openGithub()">Open GitHub Repository</button>
+
+  <div id="msgBox" class="msg"></div>
+
+<script>
+const MOD_PROP = "/data/adb/modules/socrates_hyperos_camera_a17/module.prop";
+const BASE_URL = "https://raw.githubusercontent.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera/main/";
+const REPO_URL = "https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-Hyperos-Camera";
+const CHANNELS = {
+  minimal: { label: "Minimal", file: "update_minimal.json" },
+  lite:    { label: "Lite",    file: "update_lite.json" },
+  full:    { label: "Full",    file: "update_full.json" }
+};
+let selected = "lite";
+
+function ksuExec(cmd) {
+  return new Promise((resolve, reject) => {
+    if (typeof window.ksu === "undefined" || typeof window.ksu.exec !== "function") {
+      reject(new Error("KernelSU WebUI bridge not available"));
+      return;
+    }
+    const cb = "cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+    window[cb] = (errno, stdout, stderr) => {
+      delete window[cb];
+      if (errno === 0) resolve(stdout || "");
+      else reject(new Error(stderr || ("Exit code " + errno)));
+    };
+    window.ksu.exec(cmd, "{}", cb);
+  });
+}
+
+function selectChannel(ch) {
+  selected = ch;
+  document.querySelectorAll(".card").forEach(el => {
+    el.classList.toggle("selected", el.dataset.channel === ch);
+  });
+}
+
+function showMsg(text, isErr) {
+  const box = document.getElementById("msgBox");
+  box.textContent = text;
+  box.className = isErr ? "msg err" : "msg";
+  box.style.display = "block";
+}
+
+async function init() {
+  try {
+    const prop = await ksuExec(`cat "${MOD_PROP}"`);
+    let ver = "unknown";
+    let ch = "lite";
+    prop.split("\n").forEach(line => {
+      if (line.startsWith("version=")) ver = line.slice(8).trim();
+      if (line.includes("update_minimal.json")) ch = "minimal";
+      else if (line.includes("update_full.json")) ch = "full";
+      else if (line.includes("update_lite.json")) ch = "lite";
+    });
+    document.getElementById("currentStatus").textContent = `Installed: ${CHANNELS[ch].label} (${ver})`;
+    selectChannel(ch);
+  } catch (e) {
+    document.getElementById("currentStatus").textContent = "Preview mode";
+    selectChannel("lite");
+  }
+}
+
+async function applyChannel() {
+  const info = CHANNELS[selected];
+  const newUrl = BASE_URL + info.file;
+  const cmd = `
+    if grep -q '^updateJson=' "${MOD_PROP}"; then
+      sed -i 's|^updateJson=.*|updateJson=${newUrl}|' "${MOD_PROP}"
+    else
+      echo 'updateJson=${newUrl}' >> "${MOD_PROP}"
+    fi
+    sed -i 's|^versionCode=.*|versionCode=1|' "${MOD_PROP}"
+  `;
+  try {
+    await ksuExec(cmd);
+    document.getElementById("currentStatus").textContent = `Switched to: ${info.label} (ready to update)`;
+    showMsg(`Channel switched to ${info.label}! Go back to Modules, pull to refresh, and tap Update to download and install ${info.label}.`, false);
+  } catch (e) {
+    showMsg("Failed to update module.prop: " + e.message, true);
+  }
+}
+
+async function openGithub() {
+  try {
+    await ksuExec(`am start -a android.intent.action.VIEW -d "${REPO_URL}" >/dev/null 2>&1`);
+  } catch (e) {
+    window.open(REPO_URL, "_blank");
+  }
+}
+
+init();
+</script>
+</body>
+</html>

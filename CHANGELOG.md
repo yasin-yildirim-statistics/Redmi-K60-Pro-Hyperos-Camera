@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.1
+- Added touchscreen **KernelSU / KernelSU Next / APatch WebUI** (`webroot/index.html`) to switch between **Minimal**, **Lite**, and **Full** builds with one tap and trigger an in-app OTA update immediately.
+
 ## v1.5
 - Split releases into 3 deflate-9 compressed packages with dedicated OTA update channels:
   - `Minimal` (~120 MB): No LineageOS 518743 dropped blobs, no Motion Tracking Focus models. For ROMs that still ship stock camera blobs.
