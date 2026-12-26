@@ -1,8 +1,12 @@
 # Changelog
 
 ## v1.5
-- Bundled all 11 Motion Tracking Focus AI models (`af_classify.dlc`, `af_detect_1st..5th.dlc`, `af_class_all.dlc`, `af_class_human.dlc`, `af_saliency.dlc`, `af_track_backbone.dlc`, `af_track_head.dlc`) from HyperOS 3 `OS3.0.304.0.WMKCNXM` into `odm_overlay/etc/camera/`.
-- Motion Tracking Focus now works on LineageOS 24 without crashing `libAF.so` / `libSNPE.so`.
+- Split releases into 3 deflate-9 compressed packages with dedicated OTA update channels:
+  - `Minimal` (~120 MB): No LineageOS 518743 dropped blobs, no Motion Tracking Focus models. For ROMs that still ship stock camera blobs.
+  - `Lite` (~310 MB): Includes all LineageOS 518743 camera blobs + Motion Tracking Focus crash guard.
+  - `Full` (~405 MB): Includes all LineageOS 518743 camera blobs + all 11 Motion Tracking Focus AI models (`af_*.dlc`).
+- Compressed `MiuiCamera.apk` inside the module zip (`deflate-9`), saving ~38 MB on download size with identical runtime files.
+- Switching between Minimal, Lite, and Full works by flashing directly on top without uninstalling first.
 
 ## v1.4.2
 - Added a safety guard in `customize.sh` and `post-fs-data.sh` that resets Motion Tracking Focus (`pref_camera_track_focus_key_capture`) when `af_*.dlc` models are not present, preventing the `libAF.so` / `libSNPE.so` 3-second camera crash loop.

@@ -12,9 +12,17 @@ A self-contained Magisk / KernelSU / KernelSU Next / APatch module that ports th
 - 16KB page-aligned native `.so` libraries inside `MiuiCamera.apk` + APK Signature Scheme v2
 - Removed the Chinese Leica/permissions startup toast (`patches/0001-remove-startup-toast.patch`)
 
+## Which build should I download?
+1. **`Socrates_HyperOS_Camera_v1.5_Minimal.zip`** (~120 MB) — Smallest package. Does **not** include the camera blobs removed in LineageOS Dec 2026+ or Motion Tracking Focus models. Use this only if your ROM already keeps all stock vendor camera blobs.
+2. **`Socrates_HyperOS_Camera_v1.5_Lite.zip`** (~310 MB, recommended) — Includes all LineageOS Dec 2026+ dropped camera blobs for full photo/video support, without the Motion Tracking Focus AI models (includes crash guard).
+3. **`Socrates_HyperOS_Camera_v1.5_Full.zip`** (~405 MB) — Everything in Lite plus all 11 Motion Tracking Focus AI models (`af_*.dlc`).
+
+### Switching between Minimal, Lite, and Full
+All three builds use the same module ID (`socrates_hyperos_camera_a17`) and each has its own OTA update channel. If **Minimal** crashes on your ROM (or you want to upgrade from **Lite** to **Full**), simply download **Lite** or **Full** and flash it **directly on top** in Magisk, KernelSU Next, or APatch — no need to uninstall first — then reboot.
+
 ## Installation
-1. Download the latest `Socrates_HyperOS_Camera_A17_v*.zip` from **Releases**.
-2. Flash it in **Magisk / KernelSU / KernelSU Next / APatch**.
+1. Download the build you want from **Releases**.
+2. Flash it in Magisk, KernelSU, KernelSU Next, or APatch.
 3. Reboot.
 
 ## Requirements
