@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.2
+- Fixed `libmiai_deblur.so` camera HAL crash on LineageOS Dec 2026+ builds.
+- **Full**: Bundled `deblur_txt_dsp.dlc` and `deblur_txt_gpu.dlc` (+2.05 MB) with AI Deblur enabled (`persist.vendor.camera.miaideblur.disable_deblur=0`).
+- **Lite & Minimal**: Disabled AI Deblur via `system.prop` (`persist.vendor.camera.miaideblur.disable_deblur=1`) with zero extra size.
+
 ## v1.5.1
 - Added touchscreen **KernelSU / KernelSU Next / APatch WebUI** (`webroot/index.html`) to switch between **Minimal**, **Lite**, and **Full** builds with one tap and trigger an in-app OTA update immediately.
 
