@@ -37,6 +37,7 @@ All three builds use the same module ID (`socrates_hyperos_camera_a17`) and each
 - `log_topla_adb.bat` — Helper script to collect ADB debug logs if needed
 
 ## Related Redmi K60 Pro (`socrates`) Projects
+- **All Redmi K60 Pro (`socrates`) Mods Hub:** [Ryuketh-Redmi-K60-Pro-Mods](https://github.com/yasin-yildirim-statistics/Ryuketh-Redmi-K60-Pro-Mods)
 - **HyperOS Gallery (De-Googled) + MiMediaEditor (A17 Fix) + Camera-Safe MiuiCore:** [Redmi-K60-Pro-HyperOS-Gallery](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-HyperOS-Gallery)
 - **Google Camera (BSG MGC 9.6) Max Quality Config:** [Redmi-K60-Pro-GCam-Config](https://github.com/yasin-yildirim-statistics/Redmi-K60-Pro-GCam-Config)
 
